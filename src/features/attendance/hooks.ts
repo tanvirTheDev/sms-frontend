@@ -20,6 +20,17 @@ export function useStudentAttendance(
   })
 }
 
+// QR kiosk scan — no toasts here; the kiosk page renders its own flash UI
+export function useScanQr(schoolId: string) {
+  return useMutation({
+    mutationFn: async (payload: string) => {
+      const res = await studentAttendanceApi.scanQr(schoolId, payload)
+      if (!res.data.data) throw new Error('EMPTY_RESPONSE')
+      return res.data.data
+    },
+  })
+}
+
 export function useBulkStudentAttendance(schoolId: string) {
   const qc = useQueryClient()
   return useMutation({

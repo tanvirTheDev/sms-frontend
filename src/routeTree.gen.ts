@@ -45,6 +45,7 @@ import { Route as AuthenticatedPaymentProcessingRouteImport } from './routes/_au
 import { Route as AuthenticatedPaymentFailedRouteImport } from './routes/_authenticated/payment/failed'
 import { Route as AuthenticatedPaymentErrorRouteImport } from './routes/_authenticated/payment/error'
 import { Route as AuthenticatedPaymentCancelledRouteImport } from './routes/_authenticated/payment/cancelled'
+import { Route as AuthenticatedAttendanceScanRouteImport } from './routes/_authenticated/attendance/scan'
 import { Route as AuthenticatedAcademicSetupWingsRouteImport } from './routes/_authenticated/academic-setup/wings'
 import { Route as AuthenticatedAcademicSetupSubjectsRouteImport } from './routes/_authenticated/academic-setup/subjects'
 import { Route as AuthenticatedAcademicSetupPromotionRouteImport } from './routes/_authenticated/academic-setup/promotion'
@@ -250,6 +251,12 @@ const AuthenticatedPaymentCancelledRoute =
     path: '/payment/cancelled',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAttendanceScanRoute =
+  AuthenticatedAttendanceScanRouteImport.update({
+    id: '/attendance/scan',
+    path: '/attendance/scan',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAcademicSetupWingsRoute =
   AuthenticatedAcademicSetupWingsRouteImport.update({
     id: '/academic-setup/wings',
@@ -290,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/academic-setup/promotion': typeof AuthenticatedAcademicSetupPromotionRoute
   '/academic-setup/subjects': typeof AuthenticatedAcademicSetupSubjectsRoute
   '/academic-setup/wings': typeof AuthenticatedAcademicSetupWingsRoute
+  '/attendance/scan': typeof AuthenticatedAttendanceScanRoute
   '/payment/cancelled': typeof AuthenticatedPaymentCancelledRoute
   '/payment/error': typeof AuthenticatedPaymentErrorRoute
   '/payment/failed': typeof AuthenticatedPaymentFailedRoute
@@ -331,6 +339,7 @@ export interface FileRoutesByTo {
   '/academic-setup/promotion': typeof AuthenticatedAcademicSetupPromotionRoute
   '/academic-setup/subjects': typeof AuthenticatedAcademicSetupSubjectsRoute
   '/academic-setup/wings': typeof AuthenticatedAcademicSetupWingsRoute
+  '/attendance/scan': typeof AuthenticatedAttendanceScanRoute
   '/payment/cancelled': typeof AuthenticatedPaymentCancelledRoute
   '/payment/error': typeof AuthenticatedPaymentErrorRoute
   '/payment/failed': typeof AuthenticatedPaymentFailedRoute
@@ -374,6 +383,7 @@ export interface FileRoutesById {
   '/_authenticated/academic-setup/promotion': typeof AuthenticatedAcademicSetupPromotionRoute
   '/_authenticated/academic-setup/subjects': typeof AuthenticatedAcademicSetupSubjectsRoute
   '/_authenticated/academic-setup/wings': typeof AuthenticatedAcademicSetupWingsRoute
+  '/_authenticated/attendance/scan': typeof AuthenticatedAttendanceScanRoute
   '/_authenticated/payment/cancelled': typeof AuthenticatedPaymentCancelledRoute
   '/_authenticated/payment/error': typeof AuthenticatedPaymentErrorRoute
   '/_authenticated/payment/failed': typeof AuthenticatedPaymentFailedRoute
@@ -417,6 +427,7 @@ export interface FileRouteTypes {
     | '/academic-setup/promotion'
     | '/academic-setup/subjects'
     | '/academic-setup/wings'
+    | '/attendance/scan'
     | '/payment/cancelled'
     | '/payment/error'
     | '/payment/failed'
@@ -458,6 +469,7 @@ export interface FileRouteTypes {
     | '/academic-setup/promotion'
     | '/academic-setup/subjects'
     | '/academic-setup/wings'
+    | '/attendance/scan'
     | '/payment/cancelled'
     | '/payment/error'
     | '/payment/failed'
@@ -500,6 +512,7 @@ export interface FileRouteTypes {
     | '/_authenticated/academic-setup/promotion'
     | '/_authenticated/academic-setup/subjects'
     | '/_authenticated/academic-setup/wings'
+    | '/_authenticated/attendance/scan'
     | '/_authenticated/payment/cancelled'
     | '/_authenticated/payment/error'
     | '/_authenticated/payment/failed'
@@ -787,6 +800,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPaymentCancelledRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/attendance/scan': {
+      id: '/_authenticated/attendance/scan'
+      path: '/attendance/scan'
+      fullPath: '/attendance/scan'
+      preLoaderRoute: typeof AuthenticatedAttendanceScanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/academic-setup/wings': {
       id: '/_authenticated/academic-setup/wings'
       path: '/academic-setup/wings'
@@ -825,6 +845,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAcademicSetupPromotionRoute: typeof AuthenticatedAcademicSetupPromotionRoute
   AuthenticatedAcademicSetupSubjectsRoute: typeof AuthenticatedAcademicSetupSubjectsRoute
   AuthenticatedAcademicSetupWingsRoute: typeof AuthenticatedAcademicSetupWingsRoute
+  AuthenticatedAttendanceScanRoute: typeof AuthenticatedAttendanceScanRoute
   AuthenticatedPaymentCancelledRoute: typeof AuthenticatedPaymentCancelledRoute
   AuthenticatedPaymentErrorRoute: typeof AuthenticatedPaymentErrorRoute
   AuthenticatedPaymentFailedRoute: typeof AuthenticatedPaymentFailedRoute
@@ -862,6 +883,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAcademicSetupSubjectsRoute:
     AuthenticatedAcademicSetupSubjectsRoute,
   AuthenticatedAcademicSetupWingsRoute: AuthenticatedAcademicSetupWingsRoute,
+  AuthenticatedAttendanceScanRoute: AuthenticatedAttendanceScanRoute,
   AuthenticatedPaymentCancelledRoute: AuthenticatedPaymentCancelledRoute,
   AuthenticatedPaymentErrorRoute: AuthenticatedPaymentErrorRoute,
   AuthenticatedPaymentFailedRoute: AuthenticatedPaymentFailedRoute,

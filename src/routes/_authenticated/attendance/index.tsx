@@ -1,7 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState, useEffect, useMemo } from 'react'
 import { format } from 'date-fns'
-import { Loader2, Save, CheckCircle2, XCircle, FileText, ChevronDown, ChevronUp } from 'lucide-react'
+import { Loader2, Save, CheckCircle2, XCircle, FileText, ChevronDown, ChevronUp, QrCode } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useClasses } from '@/features/academic-setup/hooks'
 import { useStudents } from '@/features/students/hooks'
@@ -534,9 +534,16 @@ function AttendancePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Attendance</h1>
-        <p className="text-sm text-muted-foreground">Mark daily attendance and view monthly reports.</p>
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Attendance</h1>
+          <p className="text-sm text-muted-foreground">Mark daily attendance and view monthly reports.</p>
+        </div>
+        <Link to="/attendance/scan">
+          <Button size="sm" className="gap-1.5">
+            <QrCode className="h-4 w-4" /> QR Scan Kiosk
+          </Button>
+        </Link>
       </div>
 
       {/* Tab nav */}

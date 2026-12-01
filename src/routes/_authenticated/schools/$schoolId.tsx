@@ -1,7 +1,7 @@
 import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { useState, useRef } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '@/lib/formResolver'
 import { z } from 'zod/v4'
 import { toast } from 'sonner'
 import { useSchool, useSchoolDashboard, useUpdateSchool, useDeactivateSchool } from '@/features/schools/hooks'
@@ -16,7 +16,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { SelectField } from '@/components/common/SelectField'
 import {
   ArrowLeft, Loader2, Users, GraduationCap, DollarSign,
@@ -109,7 +109,7 @@ function SchoolDetailPage() {
   const { mutate: deactivateSchool, isPending: deactivating } = useDeactivateSchool()
 
   const form = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: formResolver(schema),
     values: school
       ? {
           name: school.name,

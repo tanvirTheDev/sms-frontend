@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { format } from 'date-fns'
 import {
   Plus, Loader2, Pencil, Trash2, X, Save,
-  Bus, MapPin, Users, ToggleLeft, ToggleRight, Search,
+  Bus, MapPin, Users, ToggleLeft, Search,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { studentsApi } from '@/api/students'

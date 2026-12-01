@@ -2,13 +2,14 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { usePaymentSessionStatus } from '@/features/payment/hooks'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { BDT } from '@/features/fees/constants'
 
 export const Route = createFileRoute('/_authenticated/payment/success')({
   component: PaymentSuccessPage,
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { tran_id: string; fee_id?: string } => ({
     tran_id: typeof s.tran_id === 'string' ? s.tran_id : '',
     fee_id: typeof s.fee_id === 'string' ? s.fee_id : undefined,
   }),
@@ -87,12 +88,12 @@ function PaymentSuccessPage() {
           )}
 
           <div className="flex gap-3">
-            <Button asChild className="flex-1">
-              <Link to="/fees">View Fees</Link>
-            </Button>
-            <Button variant="outline" asChild className="flex-1">
-              <Link to="/dashboard">Dashboard</Link>
-            </Button>
+            <Link to="/fees" className={cn(buttonVariants(), 'flex-1')}>
+              View Fees
+            </Link>
+            <Link to="/dashboard" className={cn(buttonVariants({ variant: 'outline' }), 'flex-1')}>
+              Dashboard
+            </Link>
           </div>
         </CardContent>
       </Card>

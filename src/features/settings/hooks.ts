@@ -83,7 +83,7 @@ export function useToggleMaintenance() {
       settingsApi.toggleMaintenance(payload).then((r) => r.data.data),
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: ['system-settings'] })
-      toast.success(data.maintenanceMode ? 'Maintenance mode enabled' : 'Maintenance mode disabled')
+      toast.success(data?.maintenanceMode ? 'Maintenance mode enabled' : 'Maintenance mode disabled')
     },
     onError: (err: any) => {
       toast.error(err?.response?.data?.message ?? 'Failed to toggle maintenance')

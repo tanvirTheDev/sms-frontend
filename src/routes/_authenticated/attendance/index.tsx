@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useMemo } from 'react'
 import { format } from 'date-fns'
-import { Loader2, Save, CheckCircle2, XCircle, Clock, FileText, ChevronDown, ChevronUp } from 'lucide-react'
+import { Loader2, Save, CheckCircle2, XCircle, FileText, ChevronDown, ChevronUp } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useClasses } from '@/features/academic-setup/hooks'
 import { useStudents } from '@/features/students/hooks'

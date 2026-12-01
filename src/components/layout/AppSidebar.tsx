@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/store/authStore'
 import type { UserRole } from '@/types'
 import {
-  LayoutDashboard, Users, GraduationCap, BookOpen, DollarSign, Bell,
+  LayoutDashboard, Users, GraduationCap, DollarSign, Bell,
   Settings, School, ClipboardList, TrendingUp, UserCheck, Library, X, Cog, Shield,
   Bus, CalendarOff, CreditCard,
 } from 'lucide-react'

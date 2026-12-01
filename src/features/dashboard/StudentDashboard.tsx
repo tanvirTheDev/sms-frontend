@@ -7,7 +7,7 @@ import { StatCard } from './widgets/StatCard'
 import { RecentNotices } from './widgets/RecentNotices'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { BDT } from '@/features/fees/constants'
 import { cn } from '@/lib/utils'
 
@@ -160,9 +160,12 @@ export function StudentDashboard({ schoolId, userName }: Props) {
             {!loadingFees && !summary && !studentId && (
               <p className="text-sm text-muted-foreground">No fee data available.</p>
             )}
-            <Button variant="outline" size="sm" asChild className="w-full mt-1">
-              <Link to="/fees">View All Fees</Link>
-            </Button>
+            <Link
+              to="/fees"
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-full mt-1')}
+            >
+              View All Fees
+            </Link>
           </CardContent>
         </Card>
       </div>

@@ -8,7 +8,7 @@ interface Props {
 
 export function DueReportCard({ schoolId }: Props) {
   const { data, isLoading, isError } = useDueReport(schoolId)
-  const items = data?.data ?? []
+  const items = data ?? []
 
   return (
     <Card>
@@ -34,11 +34,11 @@ export function DueReportCard({ schoolId }: Props) {
                 <div>
                   <p className="font-medium">{item.studentName}</p>
                   <p className="text-xs text-muted-foreground">
-                    {item.className} – {item.sectionName} &middot; #{item.studentIdNo}
+                    {item.className} – {item.sectionName} &middot; #{item.studentRoll}
                   </p>
                 </div>
                 <span className="text-destructive font-semibold shrink-0 ml-2">
-                  ৳ {parseFloat(item.totalDue).toLocaleString('en-BD')}
+                  ৳ {item.totalDue.toLocaleString('en-BD')}
                 </span>
               </li>
             ))}

@@ -47,7 +47,7 @@ export function AdminDashboard({ schoolId, roleName }: Props) {
           title="Collected (BDT)"
           value={
             feeSummary?.totalCollected
-              ? `৳ ${parseFloat(feeSummary.totalCollected).toLocaleString('en-BD')}`
+              ? `৳ ${feeSummary.totalCollected.toLocaleString('en-BD')}`
               : null
           }
           subtitle={`${new Date().getFullYear()} total`}
@@ -56,7 +56,11 @@ export function AdminDashboard({ schoolId, roleName }: Props) {
         />
         <StatCard
           title="Pending Fee Students"
-          value={totalDue > 0 ? totalDue : feeSummary?.unpaidCount}
+          value={
+            totalDue > 0
+              ? totalDue
+              : feeSummary?.byStatus.find((s) => s.status === 'UNPAID')?.count
+          }
           subtitle="Have outstanding dues"
           icon={AlertCircle}
           isLoading={dueLoading || feeLoading}

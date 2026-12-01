@@ -13,7 +13,7 @@ export function AccountantDashboard({ schoolId }: Props) {
 
   const collectionRate =
     feeSummary?.totalBilled && feeSummary?.totalCollected
-      ? ((parseFloat(feeSummary.totalCollected) / parseFloat(feeSummary.totalBilled)) * 100).toFixed(1)
+      ? ((feeSummary.totalCollected / feeSummary.totalBilled) * 100).toFixed(1)
       : null
 
   return (
@@ -30,7 +30,7 @@ export function AccountantDashboard({ schoolId }: Props) {
           title="Total Collected"
           value={
             feeSummary?.totalCollected
-              ? `৳ ${parseFloat(feeSummary.totalCollected).toLocaleString('en-BD')}`
+              ? `৳ ${feeSummary.totalCollected.toLocaleString('en-BD')}`
               : null
           }
           subtitle={`${new Date().getFullYear()} total`}
@@ -41,8 +41,8 @@ export function AccountantDashboard({ schoolId }: Props) {
         <StatCard
           title="Total Due"
           value={
-            feeSummary?.totalDue
-              ? `৳ ${parseFloat(feeSummary.totalDue).toLocaleString('en-BD')}`
+            feeSummary?.totalOutstanding
+              ? `৳ ${feeSummary.totalOutstanding.toLocaleString('en-BD')}`
               : null
           }
           subtitle="Outstanding amount"

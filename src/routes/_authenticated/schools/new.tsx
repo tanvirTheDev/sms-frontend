@@ -1,7 +1,7 @@
 import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '@/lib/formResolver'
 import { z } from 'zod/v4'
 import { useCreateSchool } from '@/features/schools/hooks'
 import {
@@ -174,7 +174,7 @@ function CreateSchoolPage() {
   const { mutate: createSchool, isPending, data: mutationData } = useCreateSchool()
 
   const form = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: formResolver(schema),
     defaultValues: {
       name: '', nameBn: '', slug: '',
       eiin: '', banbisCode: '', recognitionNo: '',

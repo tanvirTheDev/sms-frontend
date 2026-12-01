@@ -169,7 +169,7 @@ function ReviewDialog({
 // ── Leave Card ─────────────────────────────────────────────────
 
 function LeaveCard({
-  leave, canReview, schoolId,
+  leave, canReview, 
   onReview, onCancel, onDelete,
 }: {
   leave: LeaveApplication

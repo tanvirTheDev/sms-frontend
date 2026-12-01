@@ -6,15 +6,15 @@ interface Props {
   schoolId: string
 }
 
-function fmt(val: string | undefined) {
-  if (!val) return '—'
-  const n = parseFloat(val)
-  if (isNaN(n)) return '—'
-  return `৳ ${n.toLocaleString('en-BD')}`
+function fmt(val: number | undefined) {
+  if (val === undefined || Number.isNaN(val)) return '—'
+  return `৳ ${val.toLocaleString('en-BD')}`
 }
 
 export function FeeSummaryCard({ schoolId }: Props) {
   const { data, isLoading, isError } = useFeeSummary(schoolId)
+  const paidCount = data?.byStatus.find((s) => s.status === 'PAID')?.count
+  const unpaidCount = data?.byStatus.find((s) => s.status === 'UNPAID')?.count
 
   return (
     <Card>
@@ -41,19 +41,19 @@ export function FeeSummaryCard({ schoolId }: Props) {
             </div>
             <div className="space-y-0.5">
               <p className="text-xs text-muted-foreground">Due</p>
-              <p className="text-sm font-semibold text-destructive">{fmt(data.totalDue)}</p>
+              <p className="text-sm font-semibold text-destructive">{fmt(data.totalOutstanding)}</p>
             </div>
             <div className="space-y-0.5">
               <p className="text-xs text-muted-foreground">Waived</p>
-              <p className="text-sm font-semibold text-muted-foreground">{fmt(data.totalWaived)}</p>
+              <p className="text-sm font-semibold text-muted-foreground">{fmt(data.totalDiscount)}</p>
             </div>
             <div className="space-y-0.5">
               <p className="text-xs text-muted-foreground">Paid students</p>
-              <p className="text-sm font-semibold">{data.paidCount ?? '—'}</p>
+              <p className="text-sm font-semibold">{paidCount ?? '—'}</p>
             </div>
             <div className="space-y-0.5">
               <p className="text-xs text-muted-foreground">Unpaid students</p>
-              <p className="text-sm font-semibold text-destructive">{data.unpaidCount ?? '—'}</p>
+              <p className="text-sm font-semibold text-destructive">{unpaidCount ?? '—'}</p>
             </div>
           </div>
         )}

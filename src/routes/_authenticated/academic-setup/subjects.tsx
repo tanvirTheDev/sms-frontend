@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useRouterState } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '@/lib/formResolver'
 import { z } from 'zod/v4'
 import { FlaskConical, Plus, Pencil, Trash2, Loader2, CalendarDays, BookOpen, X, Layers, TrendingUp } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
@@ -106,8 +106,8 @@ function SubjectForm({
   isPending: boolean
   title: string
 }) {
-  const { register, handleSubmit, watch, formState: { errors } } = useForm<SubjectFormData>({
-    resolver: zodResolver(subjectSchema),
+  const { register, handleSubmit, formState: { errors } } = useForm<SubjectFormData>({
+    resolver: formResolver(subjectSchema),
     defaultValues: {
       wing: 'SECONDARY',
       subjectGroup: 'NONE',

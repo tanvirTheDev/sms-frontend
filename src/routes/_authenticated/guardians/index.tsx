@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useRef } from 'react'
 import {
   Search, Plus, Pencil, Trash2, Save, X, Loader2,
-  Phone, Shield, ShieldCheck, User, ChevronDown, ChevronUp,
+  Phone, Shield, ShieldCheck, User,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { studentsApi } from '@/api/students'
@@ -12,7 +12,6 @@ import {
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import type { StudentListItem } from '@/types/student'
 import type { Guardian, GuardianRelation, CreateGuardianPayload } from '@/types/guardian'

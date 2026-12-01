@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { AlertCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const Route = createFileRoute('/_authenticated/payment/cancelled')({
@@ -28,12 +29,12 @@ function PaymentCancelledPage() {
             <p className="text-xs text-muted-foreground font-mono">Ref: {tran_id}</p>
           )}
           <div className="flex gap-3">
-            <Button asChild className="flex-1">
-              <Link to="/fees">Back to Fees</Link>
-            </Button>
-            <Button variant="outline" asChild className="flex-1">
-              <Link to="/dashboard">Dashboard</Link>
-            </Button>
+            <Link to="/fees" className={cn(buttonVariants(), 'flex-1')}>
+              Back to Fees
+            </Link>
+            <Link to="/dashboard" className={cn(buttonVariants({ variant: 'outline' }), 'flex-1')}>
+              Dashboard
+            </Link>
           </div>
         </CardContent>
       </Card>

@@ -1,9 +1,9 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect, useMemo } from 'react'
 import { format } from 'date-fns'
 import {
   Loader2, Plus, Trash2, Pencil, X, Save, Receipt, Search,
-  TrendingUp, AlertCircle, ChevronDown, ChevronUp, CreditCard, CheckCircle2,
+  AlertCircle, ChevronDown, ChevronUp, CreditCard, CheckCircle2,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useAcademicYears, useClasses } from '@/features/academic-setup/hooks'
@@ -11,7 +11,7 @@ import { classApi } from '@/api/academic'
 import { studentsApi } from '@/api/students'
 import {
   useFeeStructures, useCreateFeeStructure, useUpdateFeeStructure, useDeleteFeeStructure,
-  useFeeCollections, useCreateFeeCollection, useUpdateFeeCollection,
+  useCreateFeeCollection,
   useDueReport, useFeeSummary, useMyFees,
 } from '@/features/fees/hooks'
 import { useInitiatePayment, usePaymentSessions } from '@/features/payment/hooks'
@@ -21,9 +21,9 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import {
-  FEE_TYPES, PAYMENT_METHODS, PAYMENT_STATUSES, STATUS_COLORS, MONTH_NAMES, BDT,
+  FEE_TYPES, PAYMENT_METHODS, STATUS_COLORS, MONTH_NAMES, BDT,
 } from '@/features/fees/constants'
-import type { FeeType, PaymentMethod, PaymentStatus, FeeStructure, FeeCollection } from '@/types/fee'
+import type { FeeType, PaymentMethod, PaymentStatus, FeeStructure } from '@/types/fee'
 import type { ClassSection } from '@/types/academic'
 import type { StudentListItem } from '@/types/student'
 import type { PaymentSessionStatus } from '@/api/payments'
@@ -640,7 +640,6 @@ const SESSION_STATUS_COLORS: Record<PaymentSessionStatus, string> = {
 
 function MyFeesTab({ schoolId, studentId }: { schoolId: string; studentId: string }) {
   const [yearFilter, setYearFilter] = useState('')
-  const { data: years = [] } = useAcademicYears(schoolId)
   const { data, isLoading } = useMyFees(schoolId, studentId, {
     billingYear: yearFilter ? parseInt(yearFilter) : undefined,
   })

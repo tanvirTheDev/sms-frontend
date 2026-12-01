@@ -1,10 +1,10 @@
 import { createFileRoute, Link, useRouterState } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '@/lib/formResolver'
 import { z } from 'zod/v4'
 import { format } from 'date-fns'
-import { CalendarDays, Plus, Star, Pencil, Check, X, Loader2, BookOpen, FlaskConical, Layers, TrendingUp } from 'lucide-react'
+import { CalendarDays, Plus, Star, Pencil, Check, Loader2, BookOpen, FlaskConical, Layers, TrendingUp } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useAcademicYears, useCreateAcademicYear, useUpdateAcademicYear, useSetCurrentAcademicYear } from '@/features/academic-setup/hooks'
 import { Button } from '@/components/ui/button'
@@ -82,7 +82,7 @@ function YearFormCard({
   title: string
 }) {
   const { register, handleSubmit, formState: { errors } } = useForm<YearForm>({
-    resolver: zodResolver(yearSchema),
+    resolver: formResolver(yearSchema),
     defaultValues: {
       gradingSystem: 'GPA_5',
       isCurrent: false,

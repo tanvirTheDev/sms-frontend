@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { format } from 'date-fns'
 import {
   Plus, Loader2, Search, Pencil, X, Save,
-  CheckCircle, Clock, TrendingUp, User,
+  CheckCircle, Clock, User,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useAcademicYears } from '@/features/academic-setup/hooks'
@@ -12,8 +12,6 @@ import { useSalaryRecords, useCreateSalaryRecord, useUpdateSalaryRecord } from '
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils'
 import type { SalaryRecord, SalaryPaymentMethod, CreateSalaryPayload } from '@/types/salary'
 
 export const Route = createFileRoute('/_authenticated/salary/')({
@@ -241,7 +239,6 @@ function SalaryPage() {
   const canWrite = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'].includes(role)
 
   const currentYear = new Date().getFullYear()
-  const currentMonth = new Date().getMonth() + 1
 
   const [filterMonth, setFilterMonth] = useState<number | ''>('')
   const [filterYear, setFilterYear] = useState<number>(currentYear)

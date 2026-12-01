@@ -5,8 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod/v4'
 import { format } from 'date-fns'
 import {
-  ArrowLeft, Pencil, X, Loader2, GraduationCap, Phone,
-  MapPin, BookOpen, UserX, AlertTriangle, Save, Camera,
+  ArrowLeft, Pencil, X, Loader2, Phone,
+  BookOpen, UserX, AlertTriangle, Save, Camera,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useStudent, useUpdateStudent, useDropStudent } from '@/features/students/hooks'

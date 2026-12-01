@@ -3,14 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { useRecentNotices } from '../hooks'
 import { formatDistanceToNow } from 'date-fns'
-import type { NoticeTarget } from '@/types'
+import type { NoticeTarget } from '@/types/communication'
 
 const targetColors: Record<NoticeTarget, string> = {
   ALL: 'secondary',
-  TEACHERS: 'outline',
-  STUDENTS: 'outline',
-  PARENTS: 'outline',
+  WING: 'outline',
+  CLASS: 'outline',
+  SECTION: 'outline',
   STAFF: 'outline',
+  PARENTS: 'outline',
 }
 
 interface Props {

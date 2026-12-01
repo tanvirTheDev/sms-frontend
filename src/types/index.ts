@@ -43,26 +43,10 @@ export interface StaffSummary {
 }
 
 // ── Fee ───────────────────────────────────────────────────────
+// Single source of truth is ./fee (mirrors backend fee-collections responses).
 
-export interface FeeSummary {
-  totalBilled: string
-  totalCollected: string
-  totalDue: string
-  totalWaived: string
-  paidCount: number
-  unpaidCount: number
-  partialCount: number
-}
-
-export interface DueReportItem {
-  studentId: string
-  studentName: string
-  studentIdNo: string
-  className: string
-  sectionName: string
-  totalDue: string
-  oldestDueDate: string
-}
+export type { FeeSummary, StudentDueEntry } from './fee'
+export type { StudentDueEntry as DueReportItem } from './fee'
 
 // ── Notice ────────────────────────────────────────────────────
 

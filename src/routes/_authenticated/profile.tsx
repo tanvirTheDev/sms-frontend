@@ -12,7 +12,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Separator } from '@/components/ui/separator'
 import { toast } from 'sonner'
 import { Phone, Mail, Shield, Building2, CheckCircle2, XCircle, Loader2, KeyRound } from 'lucide-react'
 
@@ -60,7 +59,7 @@ export default function ProfilePage() {
     window.location.href = '/auth/login'
   }
 
-  const onChangePassword = async (data: PasswordForm) => {
+  const onChangePassword = async (_data: PasswordForm) => {
     setSubmitting(true)
     try {
       // Call change password endpoint when available

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '@/lib/formResolver'
 import { z } from 'zod/v4'
 import {
   Settings, Cog, Clock, UserCheck, IdCard, DollarSign, BookOpen, Library,
@@ -13,10 +13,9 @@ import {
   useSchoolCounters, useResetCounter,
   useSystemSettings, useUpdateSystemSettings, useToggleMaintenance,
 } from '@/features/settings/hooks'
-import type { SchoolSettings, SystemSettings, CounterType } from '@/api/settings'
+import type { CounterType } from '@/api/settings'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
@@ -116,7 +115,7 @@ function SchoolSettingsTab({ schoolId }: { schoolId: string }) {
   const [dirty, setDirty] = useState(false)
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<SchoolForm>({
-    resolver: zodResolver(schoolSchema),
+    resolver: formResolver(schoolSchema),
     values: settings ? {
       weekStart: settings.weekStart,
       workingDaysPerWeek: settings.workingDaysPerWeek,
@@ -505,7 +504,7 @@ function SystemSettingsTab() {
   const [dirty, setDirty] = useState(false)
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<SystemForm>({
-    resolver: zodResolver(systemSchema),
+    resolver: formResolver(systemSchema),
     values: settings ? {
       trialDays: settings.trialDays,
       trialSmsQuota: settings.trialSmsQuota,

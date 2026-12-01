@@ -37,6 +37,36 @@ export function useStudent(schoolId: string | null, id: string | null) {
   })
 }
 
+export function useStudentQr(schoolId: string | null, id: string | null) {
+  return useQuery({
+    queryKey: [QK, 'qr', schoolId, id],
+    queryFn: async () => {
+      const res = await studentsApi.getQr(schoolId!, id!)
+      return res.data.data
+    },
+    enabled: !!schoolId && !!id,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
+export function useGenerateIdCard(schoolId: string, id: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async () => {
+      const res = await studentsApi.generateIdCard(schoolId, id)
+      return res.data.data
+    },
+    onSuccess: (data) => {
+      qc.invalidateQueries({ queryKey: [QK, 'qr', schoolId, id] })
+      toast.success(`ID card generated — QR version ${data.qrVersion}`)
+      if (data.cardUrl) window.open(data.cardUrl, '_blank')
+    },
+    onError: (err: { response?: { data?: { message?: string } } }) => {
+      toast.error(err.response?.data?.message ?? 'Failed to generate ID card')
+    },
+  })
+}
+
 export function useCreateStudent(schoolId: string) {
   const qc = useQueryClient()
   const navigate = useNavigate()

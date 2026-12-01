@@ -48,4 +48,24 @@ export const studentsApi = {
 
   drop: (schoolId: string, id: string, payload: DropStudentPayload) =>
     apiClient.delete<SimpleResponse<null>>(`/schools/${schoolId}/students/${id}`, { data: payload }),
+
+  getQr: (schoolId: string, id: string) =>
+    apiClient.get<SimpleResponse<StudentQr>>(`/schools/${schoolId}/students/${id}/qr`),
+
+  generateIdCard: (schoolId: string, id: string) =>
+    apiClient.post<SimpleResponse<IdCardResult>>(`/schools/${schoolId}/students/${id}/id-card`),
+}
+
+export interface StudentQr {
+  payload: string
+  qrDataUrl: string
+  version: number
+  expiresAt: string | null
+}
+
+export interface IdCardResult {
+  cardUrl: string | null
+  issuedAt: string
+  expiresAt: string | null
+  qrVersion: number
 }

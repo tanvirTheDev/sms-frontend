@@ -7,9 +7,10 @@ import { format } from 'date-fns'
 import {
   ArrowLeft, Pencil, X, Loader2, Phone,
   BookOpen, UserX, AlertTriangle, Save, Camera,
+  QrCode, Download, CreditCard,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
-import { useStudent, useUpdateStudent, useDropStudent } from '@/features/students/hooks'
+import { useStudent, useUpdateStudent, useDropStudent, useStudentQr, useGenerateIdCard } from '@/features/students/hooks'
 import { useClasses } from '@/features/academic-setup/hooks'
 import { classApi } from '@/api/academic'
 import {
@@ -66,6 +67,8 @@ function StudentDetailPage() {
   const { data: student, isLoading } = useStudent(schoolId || null, studentId)
   const { mutate: update, isPending: updating } = useUpdateStudent(schoolId, studentId)
   const { mutate: drop, isPending: dropping } = useDropStudent(schoolId)
+  const { data: qr, isLoading: qrLoading, isError: qrError } = useStudentQr(schoolId || null, studentId)
+  const { mutate: generateCard, isPending: generatingCard } = useGenerateIdCard(schoolId, studentId)
 
   const [editing, setEditing] = useState(false)
   const [dropReason, setDropReason] = useState('')
@@ -246,6 +249,63 @@ function StudentDetailPage() {
               <InfoRow label="Enrolled" value={format(new Date(student.createdAt), 'dd MMM yyyy')} />
               {student.droppedAt && <InfoRow label="Dropped On" value={format(new Date(student.droppedAt), 'dd MMM yyyy')} />}
               {student.dropReason && <InfoRow label="Drop Reason" value={student.dropReason} />}
+            </CardContent>
+          </Card>
+
+          {/* Attendance QR */}
+          <Card>
+            <CardContent className="p-4 space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <QrCode className="h-3.5 w-3.5" /> Attendance QR
+              </h3>
+              {qrLoading && (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground py-8">
+                  <Loader2 className="h-4 w-4 animate-spin" /> Loading QR…
+                </div>
+              )}
+              {qrError && (
+                <p className="text-sm text-destructive py-4">
+                  QR unavailable. Ask admin to set QR_SIGNING_SECRET on the server.
+                </p>
+              )}
+              {qr && (
+                <div className="flex flex-col items-center gap-3">
+                  <img
+                    src={qr.qrDataUrl}
+                    alt={`Attendance QR for ${student.name}`}
+                    className="h-44 w-44 rounded-md border p-1.5 bg-white"
+                  />
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Badge variant="outline">QR v{qr.version}</Badge>
+                    {qr.expiresAt && <span>Valid till {format(new Date(qr.expiresAt), 'dd MMM yyyy')}</span>}
+                  </div>
+                  <div className="flex gap-2">
+                    <a
+                      href={qr.qrDataUrl}
+                      download={`qr-${student.name.replace(/\s+/g, '-')}-v${qr.version}.png`}
+                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md border border-input bg-background text-sm hover:bg-muted"
+                    >
+                      <Download className="h-3.5 w-3.5" /> Download
+                    </a>
+                    {canManage && student.isActive && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={generatingCard}
+                        onClick={() => generateCard()}
+                      >
+                        {generatingCard
+                          ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                          : <CreditCard className="h-3.5 w-3.5 mr-1.5" />}
+                        {generatingCard ? 'Generating…' : 'ID Card (PDF)'}
+                      </Button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground text-center max-w-60">
+                    Regenerating the card invalidates previously printed QR codes.
+                  </p>
+                </div>
+              )}
             </CardContent>
           </Card>
 

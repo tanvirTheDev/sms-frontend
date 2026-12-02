@@ -9,80 +9,75 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteRouteImport } from './routes/auth/route'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthVerifyPhoneRouteImport } from './routes/auth/verify-phone'
-import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
-import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
-import { Route as AuthRegisterRouteImport } from './routes/auth/register'
-import { Route as AuthLoginRouteImport } from './routes/auth/login'
-import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
-import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedTransportIndexRouteImport } from './routes/_authenticated/transport/index'
-import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students/index'
-import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff/index'
-import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
-import { Route as AuthenticatedSchoolsIndexRouteImport } from './routes/_authenticated/schools/index'
-import { Route as AuthenticatedSalaryIndexRouteImport } from './routes/_authenticated/salary/index'
-import { Route as AuthenticatedResultsIndexRouteImport } from './routes/_authenticated/results/index'
-import { Route as AuthenticatedNoticesIndexRouteImport } from './routes/_authenticated/notices/index'
-import { Route as AuthenticatedLibraryIndexRouteImport } from './routes/_authenticated/library/index'
-import { Route as AuthenticatedLeavesIndexRouteImport } from './routes/_authenticated/leaves/index'
-import { Route as AuthenticatedGuardiansIndexRouteImport } from './routes/_authenticated/guardians/index'
-import { Route as AuthenticatedFeesIndexRouteImport } from './routes/_authenticated/fees/index'
-import { Route as AuthenticatedAttendanceIndexRouteImport } from './routes/_authenticated/attendance/index'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AuthRegisterRouteImport } from './routes/auth/register'
+import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
+import { Route as AuthStudentLoginRouteImport } from './routes/auth/student-login'
+import { Route as AuthVerifyPhoneRouteImport } from './routes/auth/verify-phone'
 import { Route as AuthenticatedAcademicSetupIndexRouteImport } from './routes/_authenticated/academic-setup/index'
-import { Route as AuthenticatedStudentsNewRouteImport } from './routes/_authenticated/students/new'
-import { Route as AuthenticatedStudentsStudentIdRouteImport } from './routes/_authenticated/students/$studentId'
-import { Route as AuthenticatedStaffNewRouteImport } from './routes/_authenticated/staff/new'
-import { Route as AuthenticatedStaffStaffIdRouteImport } from './routes/_authenticated/staff/$staffId'
-import { Route as AuthenticatedSchoolsNewRouteImport } from './routes/_authenticated/schools/new'
-import { Route as AuthenticatedSchoolsSchoolIdRouteImport } from './routes/_authenticated/schools/$schoolId'
-import { Route as AuthenticatedPaymentSuccessRouteImport } from './routes/_authenticated/payment/success'
-import { Route as AuthenticatedPaymentProcessingRouteImport } from './routes/_authenticated/payment/processing'
-import { Route as AuthenticatedPaymentFailedRouteImport } from './routes/_authenticated/payment/failed'
-import { Route as AuthenticatedPaymentErrorRouteImport } from './routes/_authenticated/payment/error'
-import { Route as AuthenticatedPaymentCancelledRouteImport } from './routes/_authenticated/payment/cancelled'
-import { Route as AuthenticatedAttendanceScanRouteImport } from './routes/_authenticated/attendance/scan'
-import { Route as AuthenticatedAcademicSetupWingsRouteImport } from './routes/_authenticated/academic-setup/wings'
-import { Route as AuthenticatedAcademicSetupSubjectsRouteImport } from './routes/_authenticated/academic-setup/subjects'
-import { Route as AuthenticatedAcademicSetupPromotionRouteImport } from './routes/_authenticated/academic-setup/promotion'
 import { Route as AuthenticatedAcademicSetupClassesRouteImport } from './routes/_authenticated/academic-setup/classes'
+import { Route as AuthenticatedAcademicSetupPromotionRouteImport } from './routes/_authenticated/academic-setup/promotion'
+import { Route as AuthenticatedAcademicSetupSubjectsRouteImport } from './routes/_authenticated/academic-setup/subjects'
+import { Route as AuthenticatedAcademicSetupWingsRouteImport } from './routes/_authenticated/academic-setup/wings'
+import { Route as AuthenticatedAttendanceIndexRouteImport } from './routes/_authenticated/attendance/index'
+import { Route as AuthenticatedAttendanceScanRouteImport } from './routes/_authenticated/attendance/scan'
+import { Route as AuthenticatedFeesIndexRouteImport } from './routes/_authenticated/fees/index'
+import { Route as AuthenticatedGuardiansIndexRouteImport } from './routes/_authenticated/guardians/index'
+import { Route as AuthenticatedLeavesIndexRouteImport } from './routes/_authenticated/leaves/index'
+import { Route as AuthenticatedLibraryIndexRouteImport } from './routes/_authenticated/library/index'
+import { Route as AuthenticatedNoticesIndexRouteImport } from './routes/_authenticated/notices/index'
+import { Route as AuthenticatedPaymentCancelledRouteImport } from './routes/_authenticated/payment/cancelled'
+import { Route as AuthenticatedPaymentErrorRouteImport } from './routes/_authenticated/payment/error'
+import { Route as AuthenticatedPaymentFailedRouteImport } from './routes/_authenticated/payment/failed'
+import { Route as AuthenticatedPaymentProcessingRouteImport } from './routes/_authenticated/payment/processing'
+import { Route as AuthenticatedPaymentSuccessRouteImport } from './routes/_authenticated/payment/success'
+import { Route as AuthenticatedResultsIndexRouteImport } from './routes/_authenticated/results/index'
+import { Route as AuthenticatedSalaryIndexRouteImport } from './routes/_authenticated/salary/index'
+import { Route as AuthenticatedSchoolsIndexRouteImport } from './routes/_authenticated/schools/index'
+import { Route as AuthenticatedSchoolsSchoolIdRouteImport } from './routes/_authenticated/schools/$schoolId'
+import { Route as AuthenticatedSchoolsNewRouteImport } from './routes/_authenticated/schools/new'
+import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
+import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff/index'
+import { Route as AuthenticatedStaffStaffIdRouteImport } from './routes/_authenticated/staff/$staffId'
+import { Route as AuthenticatedStaffNewRouteImport } from './routes/_authenticated/staff/new'
+import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students/index'
+import { Route as AuthenticatedStudentsStudentIdRouteImport } from './routes/_authenticated/students/$studentId'
+import { Route as AuthenticatedStudentsNewRouteImport } from './routes/_authenticated/students/new'
+import { Route as AuthenticatedTransportIndexRouteImport } from './routes/_authenticated/transport/index'
 
-const AuthRouteRoute = AuthRouteRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthVerifyPhoneRoute = AuthVerifyPhoneRouteImport.update({
-  id: '/verify-phone',
-  path: '/verify-phone',
-  getParentRoute: () => AuthRouteRoute,
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
-  id: '/student-login',
-  path: '/student-login',
-  getParentRoute: () => AuthRouteRoute,
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => AuthRouteRoute,
-} as any)
-const AuthRegisterRoute = AuthRegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
@@ -90,183 +85,36 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const AuthStudentLoginRoute = AuthStudentLoginRouteImport.update({
+  id: '/student-login',
+  path: '/student-login',
+  getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthenticatedTransportIndexRoute =
-  AuthenticatedTransportIndexRouteImport.update({
-    id: '/transport/',
-    path: '/transport/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedStudentsIndexRoute =
-  AuthenticatedStudentsIndexRouteImport.update({
-    id: '/students/',
-    path: '/students/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
-  id: '/staff/',
-  path: '/staff/',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const AuthVerifyPhoneRoute = AuthVerifyPhoneRouteImport.update({
+  id: '/verify-phone',
+  path: '/verify-phone',
+  getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthenticatedSettingsIndexRoute =
-  AuthenticatedSettingsIndexRouteImport.update({
-    id: '/settings/',
-    path: '/settings/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSchoolsIndexRoute =
-  AuthenticatedSchoolsIndexRouteImport.update({
-    id: '/schools/',
-    path: '/schools/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSalaryIndexRoute =
-  AuthenticatedSalaryIndexRouteImport.update({
-    id: '/salary/',
-    path: '/salary/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedResultsIndexRoute =
-  AuthenticatedResultsIndexRouteImport.update({
-    id: '/results/',
-    path: '/results/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedNoticesIndexRoute =
-  AuthenticatedNoticesIndexRouteImport.update({
-    id: '/notices/',
-    path: '/notices/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedLibraryIndexRoute =
-  AuthenticatedLibraryIndexRouteImport.update({
-    id: '/library/',
-    path: '/library/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedLeavesIndexRoute =
-  AuthenticatedLeavesIndexRouteImport.update({
-    id: '/leaves/',
-    path: '/leaves/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedGuardiansIndexRoute =
-  AuthenticatedGuardiansIndexRouteImport.update({
-    id: '/guardians/',
-    path: '/guardians/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedFeesIndexRoute = AuthenticatedFeesIndexRouteImport.update({
-  id: '/fees/',
-  path: '/fees/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAttendanceIndexRoute =
-  AuthenticatedAttendanceIndexRouteImport.update({
-    id: '/attendance/',
-    path: '/attendance/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedAcademicSetupIndexRoute =
   AuthenticatedAcademicSetupIndexRouteImport.update({
     id: '/academic-setup/',
     path: '/academic-setup/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedStudentsNewRoute =
-  AuthenticatedStudentsNewRouteImport.update({
-    id: '/students/new',
-    path: '/students/new',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedStudentsStudentIdRoute =
-  AuthenticatedStudentsStudentIdRouteImport.update({
-    id: '/students/$studentId',
-    path: '/students/$studentId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedStaffNewRoute = AuthenticatedStaffNewRouteImport.update({
-  id: '/staff/new',
-  path: '/staff/new',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedStaffStaffIdRoute =
-  AuthenticatedStaffStaffIdRouteImport.update({
-    id: '/staff/$staffId',
-    path: '/staff/$staffId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSchoolsNewRoute = AuthenticatedSchoolsNewRouteImport.update({
-  id: '/schools/new',
-  path: '/schools/new',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSchoolsSchoolIdRoute =
-  AuthenticatedSchoolsSchoolIdRouteImport.update({
-    id: '/schools/$schoolId',
-    path: '/schools/$schoolId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPaymentSuccessRoute =
-  AuthenticatedPaymentSuccessRouteImport.update({
-    id: '/payment/success',
-    path: '/payment/success',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPaymentProcessingRoute =
-  AuthenticatedPaymentProcessingRouteImport.update({
-    id: '/payment/processing',
-    path: '/payment/processing',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPaymentFailedRoute =
-  AuthenticatedPaymentFailedRouteImport.update({
-    id: '/payment/failed',
-    path: '/payment/failed',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPaymentErrorRoute =
-  AuthenticatedPaymentErrorRouteImport.update({
-    id: '/payment/error',
-    path: '/payment/error',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPaymentCancelledRoute =
-  AuthenticatedPaymentCancelledRouteImport.update({
-    id: '/payment/cancelled',
-    path: '/payment/cancelled',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAttendanceScanRoute =
-  AuthenticatedAttendanceScanRouteImport.update({
-    id: '/attendance/scan',
-    path: '/attendance/scan',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademicSetupWingsRoute =
-  AuthenticatedAcademicSetupWingsRouteImport.update({
-    id: '/academic-setup/wings',
-    path: '/academic-setup/wings',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademicSetupSubjectsRoute =
-  AuthenticatedAcademicSetupSubjectsRouteImport.update({
-    id: '/academic-setup/subjects',
-    path: '/academic-setup/subjects',
+const AuthenticatedAcademicSetupClassesRoute =
+  AuthenticatedAcademicSetupClassesRouteImport.update({
+    id: '/academic-setup/classes',
+    path: '/academic-setup/classes',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAcademicSetupPromotionRoute =
@@ -275,10 +123,162 @@ const AuthenticatedAcademicSetupPromotionRoute =
     path: '/academic-setup/promotion',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAcademicSetupClassesRoute =
-  AuthenticatedAcademicSetupClassesRouteImport.update({
-    id: '/academic-setup/classes',
-    path: '/academic-setup/classes',
+const AuthenticatedAcademicSetupSubjectsRoute =
+  AuthenticatedAcademicSetupSubjectsRouteImport.update({
+    id: '/academic-setup/subjects',
+    path: '/academic-setup/subjects',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademicSetupWingsRoute =
+  AuthenticatedAcademicSetupWingsRouteImport.update({
+    id: '/academic-setup/wings',
+    path: '/academic-setup/wings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAttendanceIndexRoute =
+  AuthenticatedAttendanceIndexRouteImport.update({
+    id: '/attendance/',
+    path: '/attendance/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAttendanceScanRoute =
+  AuthenticatedAttendanceScanRouteImport.update({
+    id: '/attendance/scan',
+    path: '/attendance/scan',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFeesIndexRoute = AuthenticatedFeesIndexRouteImport.update({
+  id: '/fees/',
+  path: '/fees/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGuardiansIndexRoute =
+  AuthenticatedGuardiansIndexRouteImport.update({
+    id: '/guardians/',
+    path: '/guardians/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLeavesIndexRoute =
+  AuthenticatedLeavesIndexRouteImport.update({
+    id: '/leaves/',
+    path: '/leaves/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLibraryIndexRoute =
+  AuthenticatedLibraryIndexRouteImport.update({
+    id: '/library/',
+    path: '/library/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedNoticesIndexRoute =
+  AuthenticatedNoticesIndexRouteImport.update({
+    id: '/notices/',
+    path: '/notices/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPaymentCancelledRoute =
+  AuthenticatedPaymentCancelledRouteImport.update({
+    id: '/payment/cancelled',
+    path: '/payment/cancelled',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPaymentErrorRoute =
+  AuthenticatedPaymentErrorRouteImport.update({
+    id: '/payment/error',
+    path: '/payment/error',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPaymentFailedRoute =
+  AuthenticatedPaymentFailedRouteImport.update({
+    id: '/payment/failed',
+    path: '/payment/failed',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPaymentProcessingRoute =
+  AuthenticatedPaymentProcessingRouteImport.update({
+    id: '/payment/processing',
+    path: '/payment/processing',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPaymentSuccessRoute =
+  AuthenticatedPaymentSuccessRouteImport.update({
+    id: '/payment/success',
+    path: '/payment/success',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedResultsIndexRoute =
+  AuthenticatedResultsIndexRouteImport.update({
+    id: '/results/',
+    path: '/results/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSalaryIndexRoute =
+  AuthenticatedSalaryIndexRouteImport.update({
+    id: '/salary/',
+    path: '/salary/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSchoolsIndexRoute =
+  AuthenticatedSchoolsIndexRouteImport.update({
+    id: '/schools/',
+    path: '/schools/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSchoolsSchoolIdRoute =
+  AuthenticatedSchoolsSchoolIdRouteImport.update({
+    id: '/schools/$schoolId',
+    path: '/schools/$schoolId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSchoolsNewRoute = AuthenticatedSchoolsNewRouteImport.update({
+  id: '/schools/new',
+  path: '/schools/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSettingsIndexRoute =
+  AuthenticatedSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
+  id: '/staff/',
+  path: '/staff/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStaffStaffIdRoute =
+  AuthenticatedStaffStaffIdRouteImport.update({
+    id: '/staff/$staffId',
+    path: '/staff/$staffId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedStaffNewRoute = AuthenticatedStaffNewRouteImport.update({
+  id: '/staff/new',
+  path: '/staff/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStudentsIndexRoute =
+  AuthenticatedStudentsIndexRouteImport.update({
+    id: '/students/',
+    path: '/students/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedStudentsStudentIdRoute =
+  AuthenticatedStudentsStudentIdRouteImport.update({
+    id: '/students/$studentId',
+    path: '/students/$studentId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedStudentsNewRoute =
+  AuthenticatedStudentsNewRouteImport.update({
+    id: '/students/new',
+    path: '/students/new',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTransportIndexRoute =
+  AuthenticatedTransportIndexRouteImport.update({
+    id: '/transport/',
+    path: '/transport/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -548,11 +548,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -562,39 +562,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/verify-phone': {
-      id: '/auth/verify-phone'
-      path: '/verify-phone'
-      fullPath: '/auth/verify-phone'
-      preLoaderRoute: typeof AuthVerifyPhoneRouteImport
-      parentRoute: typeof AuthRouteRoute
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/auth/student-login': {
-      id: '/auth/student-login'
-      path: '/student-login'
-      fullPath: '/auth/student-login'
-      preLoaderRoute: typeof AuthStudentLoginRouteImport
-      parentRoute: typeof AuthRouteRoute
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/auth/reset-password': {
-      id: '/auth/reset-password'
-      path: '/reset-password'
-      fullPath: '/auth/reset-password'
-      preLoaderRoute: typeof AuthResetPasswordRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
-    '/auth/register': {
-      id: '/auth/register'
-      path: '/register'
-      fullPath: '/auth/register'
-      preLoaderRoute: typeof AuthRegisterRouteImport
+    '/auth/forgot-password': {
+      id: '/auth/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/auth/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
       parentRoute: typeof AuthRouteRoute
     }
     '/auth/login': {
@@ -604,117 +597,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/auth/forgot-password': {
-      id: '/auth/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/auth/forgot-password'
-      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+    '/auth/register': {
+      id: '/auth/register'
+      path: '/register'
+      fullPath: '/auth/register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/_authenticated/profile': {
-      id: '/_authenticated/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthenticatedProfileRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/reset-password': {
+      id: '/auth/reset-password'
+      path: '/reset-password'
+      fullPath: '/auth/reset-password'
+      preLoaderRoute: typeof AuthResetPasswordRouteImport
+      parentRoute: typeof AuthRouteRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/student-login': {
+      id: '/auth/student-login'
+      path: '/student-login'
+      fullPath: '/auth/student-login'
+      preLoaderRoute: typeof AuthStudentLoginRouteImport
+      parentRoute: typeof AuthRouteRoute
     }
-    '/_authenticated/transport/': {
-      id: '/_authenticated/transport/'
-      path: '/transport'
-      fullPath: '/transport/'
-      preLoaderRoute: typeof AuthenticatedTransportIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/students/': {
-      id: '/_authenticated/students/'
-      path: '/students'
-      fullPath: '/students/'
-      preLoaderRoute: typeof AuthenticatedStudentsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/staff/': {
-      id: '/_authenticated/staff/'
-      path: '/staff'
-      fullPath: '/staff/'
-      preLoaderRoute: typeof AuthenticatedStaffIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/settings/': {
-      id: '/_authenticated/settings/'
-      path: '/settings'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof AuthenticatedSettingsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/schools/': {
-      id: '/_authenticated/schools/'
-      path: '/schools'
-      fullPath: '/schools/'
-      preLoaderRoute: typeof AuthenticatedSchoolsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/salary/': {
-      id: '/_authenticated/salary/'
-      path: '/salary'
-      fullPath: '/salary/'
-      preLoaderRoute: typeof AuthenticatedSalaryIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/results/': {
-      id: '/_authenticated/results/'
-      path: '/results'
-      fullPath: '/results/'
-      preLoaderRoute: typeof AuthenticatedResultsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/notices/': {
-      id: '/_authenticated/notices/'
-      path: '/notices'
-      fullPath: '/notices/'
-      preLoaderRoute: typeof AuthenticatedNoticesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/library/': {
-      id: '/_authenticated/library/'
-      path: '/library'
-      fullPath: '/library/'
-      preLoaderRoute: typeof AuthenticatedLibraryIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/leaves/': {
-      id: '/_authenticated/leaves/'
-      path: '/leaves'
-      fullPath: '/leaves/'
-      preLoaderRoute: typeof AuthenticatedLeavesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/guardians/': {
-      id: '/_authenticated/guardians/'
-      path: '/guardians'
-      fullPath: '/guardians/'
-      preLoaderRoute: typeof AuthenticatedGuardiansIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/fees/': {
-      id: '/_authenticated/fees/'
-      path: '/fees'
-      fullPath: '/fees/'
-      preLoaderRoute: typeof AuthenticatedFeesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/attendance/': {
-      id: '/_authenticated/attendance/'
-      path: '/attendance'
-      fullPath: '/attendance/'
-      preLoaderRoute: typeof AuthenticatedAttendanceIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/verify-phone': {
+      id: '/auth/verify-phone'
+      path: '/verify-phone'
+      fullPath: '/auth/verify-phone'
+      preLoaderRoute: typeof AuthVerifyPhoneRouteImport
+      parentRoute: typeof AuthRouteRoute
     }
     '/_authenticated/academic-setup/': {
       id: '/_authenticated/academic-setup/'
@@ -723,102 +632,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAcademicSetupIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/students/new': {
-      id: '/_authenticated/students/new'
-      path: '/students/new'
-      fullPath: '/students/new'
-      preLoaderRoute: typeof AuthenticatedStudentsNewRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/students/$studentId': {
-      id: '/_authenticated/students/$studentId'
-      path: '/students/$studentId'
-      fullPath: '/students/$studentId'
-      preLoaderRoute: typeof AuthenticatedStudentsStudentIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/staff/new': {
-      id: '/_authenticated/staff/new'
-      path: '/staff/new'
-      fullPath: '/staff/new'
-      preLoaderRoute: typeof AuthenticatedStaffNewRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/staff/$staffId': {
-      id: '/_authenticated/staff/$staffId'
-      path: '/staff/$staffId'
-      fullPath: '/staff/$staffId'
-      preLoaderRoute: typeof AuthenticatedStaffStaffIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/schools/new': {
-      id: '/_authenticated/schools/new'
-      path: '/schools/new'
-      fullPath: '/schools/new'
-      preLoaderRoute: typeof AuthenticatedSchoolsNewRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/schools/$schoolId': {
-      id: '/_authenticated/schools/$schoolId'
-      path: '/schools/$schoolId'
-      fullPath: '/schools/$schoolId'
-      preLoaderRoute: typeof AuthenticatedSchoolsSchoolIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payment/success': {
-      id: '/_authenticated/payment/success'
-      path: '/payment/success'
-      fullPath: '/payment/success'
-      preLoaderRoute: typeof AuthenticatedPaymentSuccessRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payment/processing': {
-      id: '/_authenticated/payment/processing'
-      path: '/payment/processing'
-      fullPath: '/payment/processing'
-      preLoaderRoute: typeof AuthenticatedPaymentProcessingRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payment/failed': {
-      id: '/_authenticated/payment/failed'
-      path: '/payment/failed'
-      fullPath: '/payment/failed'
-      preLoaderRoute: typeof AuthenticatedPaymentFailedRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payment/error': {
-      id: '/_authenticated/payment/error'
-      path: '/payment/error'
-      fullPath: '/payment/error'
-      preLoaderRoute: typeof AuthenticatedPaymentErrorRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payment/cancelled': {
-      id: '/_authenticated/payment/cancelled'
-      path: '/payment/cancelled'
-      fullPath: '/payment/cancelled'
-      preLoaderRoute: typeof AuthenticatedPaymentCancelledRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/attendance/scan': {
-      id: '/_authenticated/attendance/scan'
-      path: '/attendance/scan'
-      fullPath: '/attendance/scan'
-      preLoaderRoute: typeof AuthenticatedAttendanceScanRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academic-setup/wings': {
-      id: '/_authenticated/academic-setup/wings'
-      path: '/academic-setup/wings'
-      fullPath: '/academic-setup/wings'
-      preLoaderRoute: typeof AuthenticatedAcademicSetupWingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academic-setup/subjects': {
-      id: '/_authenticated/academic-setup/subjects'
-      path: '/academic-setup/subjects'
-      fullPath: '/academic-setup/subjects'
-      preLoaderRoute: typeof AuthenticatedAcademicSetupSubjectsRouteImport
+    '/_authenticated/academic-setup/classes': {
+      id: '/_authenticated/academic-setup/classes'
+      path: '/academic-setup/classes'
+      fullPath: '/academic-setup/classes'
+      preLoaderRoute: typeof AuthenticatedAcademicSetupClassesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/academic-setup/promotion': {
@@ -828,11 +646,193 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAcademicSetupPromotionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/academic-setup/classes': {
-      id: '/_authenticated/academic-setup/classes'
-      path: '/academic-setup/classes'
-      fullPath: '/academic-setup/classes'
-      preLoaderRoute: typeof AuthenticatedAcademicSetupClassesRouteImport
+    '/_authenticated/academic-setup/subjects': {
+      id: '/_authenticated/academic-setup/subjects'
+      path: '/academic-setup/subjects'
+      fullPath: '/academic-setup/subjects'
+      preLoaderRoute: typeof AuthenticatedAcademicSetupSubjectsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/academic-setup/wings': {
+      id: '/_authenticated/academic-setup/wings'
+      path: '/academic-setup/wings'
+      fullPath: '/academic-setup/wings'
+      preLoaderRoute: typeof AuthenticatedAcademicSetupWingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/attendance/': {
+      id: '/_authenticated/attendance/'
+      path: '/attendance'
+      fullPath: '/attendance/'
+      preLoaderRoute: typeof AuthenticatedAttendanceIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/attendance/scan': {
+      id: '/_authenticated/attendance/scan'
+      path: '/attendance/scan'
+      fullPath: '/attendance/scan'
+      preLoaderRoute: typeof AuthenticatedAttendanceScanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/fees/': {
+      id: '/_authenticated/fees/'
+      path: '/fees'
+      fullPath: '/fees/'
+      preLoaderRoute: typeof AuthenticatedFeesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/guardians/': {
+      id: '/_authenticated/guardians/'
+      path: '/guardians'
+      fullPath: '/guardians/'
+      preLoaderRoute: typeof AuthenticatedGuardiansIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/leaves/': {
+      id: '/_authenticated/leaves/'
+      path: '/leaves'
+      fullPath: '/leaves/'
+      preLoaderRoute: typeof AuthenticatedLeavesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/library/': {
+      id: '/_authenticated/library/'
+      path: '/library'
+      fullPath: '/library/'
+      preLoaderRoute: typeof AuthenticatedLibraryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notices/': {
+      id: '/_authenticated/notices/'
+      path: '/notices'
+      fullPath: '/notices/'
+      preLoaderRoute: typeof AuthenticatedNoticesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payment/cancelled': {
+      id: '/_authenticated/payment/cancelled'
+      path: '/payment/cancelled'
+      fullPath: '/payment/cancelled'
+      preLoaderRoute: typeof AuthenticatedPaymentCancelledRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payment/error': {
+      id: '/_authenticated/payment/error'
+      path: '/payment/error'
+      fullPath: '/payment/error'
+      preLoaderRoute: typeof AuthenticatedPaymentErrorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payment/failed': {
+      id: '/_authenticated/payment/failed'
+      path: '/payment/failed'
+      fullPath: '/payment/failed'
+      preLoaderRoute: typeof AuthenticatedPaymentFailedRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payment/processing': {
+      id: '/_authenticated/payment/processing'
+      path: '/payment/processing'
+      fullPath: '/payment/processing'
+      preLoaderRoute: typeof AuthenticatedPaymentProcessingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payment/success': {
+      id: '/_authenticated/payment/success'
+      path: '/payment/success'
+      fullPath: '/payment/success'
+      preLoaderRoute: typeof AuthenticatedPaymentSuccessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/results/': {
+      id: '/_authenticated/results/'
+      path: '/results'
+      fullPath: '/results/'
+      preLoaderRoute: typeof AuthenticatedResultsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/salary/': {
+      id: '/_authenticated/salary/'
+      path: '/salary'
+      fullPath: '/salary/'
+      preLoaderRoute: typeof AuthenticatedSalaryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/schools/': {
+      id: '/_authenticated/schools/'
+      path: '/schools'
+      fullPath: '/schools/'
+      preLoaderRoute: typeof AuthenticatedSchoolsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/schools/$schoolId': {
+      id: '/_authenticated/schools/$schoolId'
+      path: '/schools/$schoolId'
+      fullPath: '/schools/$schoolId'
+      preLoaderRoute: typeof AuthenticatedSchoolsSchoolIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/schools/new': {
+      id: '/_authenticated/schools/new'
+      path: '/schools/new'
+      fullPath: '/schools/new'
+      preLoaderRoute: typeof AuthenticatedSchoolsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/': {
+      id: '/_authenticated/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AuthenticatedSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/staff/': {
+      id: '/_authenticated/staff/'
+      path: '/staff'
+      fullPath: '/staff/'
+      preLoaderRoute: typeof AuthenticatedStaffIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/staff/$staffId': {
+      id: '/_authenticated/staff/$staffId'
+      path: '/staff/$staffId'
+      fullPath: '/staff/$staffId'
+      preLoaderRoute: typeof AuthenticatedStaffStaffIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/staff/new': {
+      id: '/_authenticated/staff/new'
+      path: '/staff/new'
+      fullPath: '/staff/new'
+      preLoaderRoute: typeof AuthenticatedStaffNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/students/': {
+      id: '/_authenticated/students/'
+      path: '/students'
+      fullPath: '/students/'
+      preLoaderRoute: typeof AuthenticatedStudentsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/students/$studentId': {
+      id: '/_authenticated/students/$studentId'
+      path: '/students/$studentId'
+      fullPath: '/students/$studentId'
+      preLoaderRoute: typeof AuthenticatedStudentsStudentIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/students/new': {
+      id: '/_authenticated/students/new'
+      path: '/students/new'
+      fullPath: '/students/new'
+      preLoaderRoute: typeof AuthenticatedStudentsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/transport/': {
+      id: '/_authenticated/transport/'
+      path: '/transport'
+      fullPath: '/transport/'
+      preLoaderRoute: typeof AuthenticatedTransportIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }

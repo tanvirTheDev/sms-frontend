@@ -34,6 +34,9 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 
 // ── Response interceptor: refresh on 401 ─────────────────────────────────────
 
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/student-login', '/auth/register', '/auth/refresh', '/auth/verify-phone', '/auth/forgot-password', '/auth/reset-password', '/auth/resend-otp']
+const isAuthEndpoint = (url = '') => AUTH_ENDPOINTS.some((path) => url.includes(path))
+
 let isRefreshing = false
 let failedQueue: Array<{ resolve: (token: string) => void; reject: (err: unknown) => void }> = []
 
@@ -53,7 +56,7 @@ apiClient.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean }
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint(originalRequest.url)) {
       const refreshToken = getRefreshToken()
 
       if (!refreshToken) {

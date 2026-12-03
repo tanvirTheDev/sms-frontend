@@ -53,6 +53,7 @@ export interface Subject {
   subjectGroup: AcademicSubjectGroup
   isOptional: boolean
   isCompulsory: boolean
+  isFourthSubject: boolean
   fullMarks: number
   passMarks: number
   theoryMarks: number | null
@@ -110,6 +111,7 @@ export interface CreateSubjectPayload {
   subjectGroup?: AcademicSubjectGroup
   isOptional?: boolean
   isCompulsory?: boolean
+  isFourthSubject?: boolean
   fullMarks: number
   passMarks: number
   theoryMarks?: number

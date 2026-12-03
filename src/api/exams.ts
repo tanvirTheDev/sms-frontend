@@ -3,7 +3,7 @@ import type { ApiResponse } from '@/types'
 import type {
   ExamSchedule,
   ExamResult,
-  StudentExamResult,
+  ResultCardPayload,
   CreateExamSchedulePayload,
   UpdateExamSchedulePayload,
   UpsertResultEntry,
@@ -56,10 +56,21 @@ export const examResultsApi = {
       { params: query }
     ),
 
-  bulkUpsert: (schoolId: string, examId: string, results: UpsertResultEntry[]) =>
-    apiClient.post<{ success: boolean; data: ExamResult[] }>(
+  bulkUpsert: (schoolId: string, examId: string, sectionId: string, results: UpsertResultEntry[]) =>
+    apiClient.post<{
+      success: boolean
+      data: {
+        upserted: number
+        blocked: {
+          studentId: string
+          studentName: string
+          attendancePercent: number
+          minRequired: number
+        }[]
+      }
+    }>(
       `${base(schoolId)}/exams/${examId}/results`,
-      { results }
+      { sectionId, results }
     ),
 
   publishResults: (schoolId: string, examId: string, isPublished = true) =>
@@ -70,9 +81,9 @@ export const examResultsApi = {
 }
 
 export const studentResultsApi = {
-  list: (schoolId: string, studentId: string, query: ListStudentResultsQuery = {}) =>
-    apiClient.get<{ success: boolean; data: StudentExamResult[] }>(
-      `${base(schoolId)}/students/${studentId}`,
+  resultCard: (schoolId: string, studentId: string, query: ListStudentResultsQuery = {}) =>
+    apiClient.get<{ success: boolean; data: ResultCardPayload }>(
+      `${base(schoolId)}/students/${studentId}/result-card`,
       { params: query }
     ),
 }

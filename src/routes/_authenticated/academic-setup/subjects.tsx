@@ -52,6 +52,7 @@ const subjectSchema = z.object({
   subjectGroup: z.enum(['NONE', 'SCIENCE', 'HUMANITIES', 'COMMERCE']).optional(),
   isOptional: z.boolean().optional(),
   isCompulsory: z.boolean().optional(),
+  isFourthSubject: z.boolean().optional(),
   fullMarks: z.coerce.number().int().min(1).max(200),
   passMarks: z.coerce.number().int().min(1),
   theoryMarks: z.coerce.number().int().min(0).optional().or(z.literal('')),
@@ -113,6 +114,7 @@ function SubjectForm({
       subjectGroup: 'NONE',
       isOptional: false,
       isCompulsory: false,
+      isFourthSubject: false,
       fullMarks: 100,
       passMarks: 33,
       ...defaultValues,
@@ -197,6 +199,10 @@ function SubjectForm({
               <input type="checkbox" {...register('isOptional')} className="h-4 w-4" />
               Optional
             </label>
+            <label className="flex items-center gap-2 text-sm cursor-pointer" title="BD 4th/additional subject — GPA counts only if passed">
+              <input type="checkbox" {...register('isFourthSubject')} className="h-4 w-4" />
+              4th Subject
+            </label>
           </div>
 
           <div className="flex gap-2">
@@ -230,6 +236,7 @@ function SubjectCard({ subject, schoolId }: { subject: Subject; schoolId: string
           subjectGroup: subject.subjectGroup,
           isOptional: subject.isOptional,
           isCompulsory: subject.isCompulsory,
+          isFourthSubject: subject.isFourthSubject,
           fullMarks: subject.fullMarks,
           passMarks: subject.passMarks,
           theoryMarks: subject.theoryMarks ?? '',

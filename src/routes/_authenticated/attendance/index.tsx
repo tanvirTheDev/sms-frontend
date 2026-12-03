@@ -240,7 +240,7 @@ function StaffAttendanceTab({ schoolId }: { schoolId: string }) {
   const [statuses, setStatuses] = useState<Record<string, AttendanceStatus>>({})
   const [search, setSearch] = useState('')
 
-  const { data: staffData } = useStaffList(schoolId, { isActive: true, limit: 200 })
+  const { data: staffData } = useStaffList(schoolId, { isActive: true, limit: 100 })
   const staff = useMemo(() => {
     const list = staffData?.data ?? []
     if (!search) return list

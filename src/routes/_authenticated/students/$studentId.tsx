@@ -45,6 +45,7 @@ const updateSchema = z.object({
   birthRegNo: z.string().optional().or(z.literal('')),
   address: z.string().optional().or(z.literal('')),
   previousSchool: z.string().optional().or(z.literal('')),
+  rollNo: z.string().regex(/^\d+$/, 'Must be a whole number').optional().or(z.literal('')),
 })
 type UpdateForm = z.infer<typeof updateSchema>
 
@@ -84,7 +85,7 @@ function StudentDetailPage() {
     resolver: zodResolver(updateSchema),
     defaultValues: {
       name: '', nameBn: '', gender: 'MALE', classId: '', sectionId: '',
-      subjectGroup: 'NONE', dateOfBirth: '', nid: '', birthRegNo: '', address: '', previousSchool: '',
+      subjectGroup: 'NONE', dateOfBirth: '', nid: '', birthRegNo: '', address: '', previousSchool: '', rollNo: '',
     },
   })
 
@@ -105,6 +106,7 @@ function StudentDetailPage() {
       birthRegNo: student.birthRegNo ?? '',
       address: student.address ?? '',
       previousSchool: student.previousSchool ?? '',
+      rollNo: student.rollNo != null ? String(student.rollNo) : '',
     })
   }, [student])
 
@@ -146,6 +148,7 @@ function StudentDetailPage() {
         birthRegNo: clean(data.birthRegNo),
         address: clean(data.address),
         previousSchool: clean(data.previousSchool),
+        rollNo: data.rollNo ? Number(data.rollNo) : null,
       },
       photoFile: photoFile ?? undefined,
     }, { onSuccess: () => { setEditing(false); clearPhoto() } })
@@ -245,6 +248,7 @@ function StudentDetailPage() {
               <InfoRow label="Class" value={student.section?.class.name} />
               <InfoRow label="Section" value={student.section ? `Section ${student.section.name}` : null} />
               <InfoRow label="Subject Group" value={student.subjectGroup !== 'NONE' ? student.subjectGroup?.replace(/_/g, ' ') : null} />
+              <InfoRow label="Roll No" value={student.rollNo != null ? String(student.rollNo) : null} />
               <InfoRow label="Previous School" value={student.previousSchool} />
               <InfoRow label="Enrolled" value={format(new Date(student.createdAt), 'dd MMM yyyy')} />
               {student.droppedAt && <InfoRow label="Dropped On" value={format(new Date(student.droppedAt), 'dd MMM yyyy')} />}
@@ -482,6 +486,12 @@ function StudentDetailPage() {
                           {STUDENT_SUBJECT_GROUPS.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
                         </select>
                       </FormControl>
+                    </FormItem>
+                  )} />
+                  <FormField control={form.control} name="rollNo" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Class Roll No</FormLabel>
+                      <FormControl><Input type="number" min={1} {...field} /></FormControl>
                     </FormItem>
                   )} />
                   <FormField control={form.control} name="previousSchool" render={({ field }) => (

@@ -13,6 +13,7 @@ export interface StudentListItem {
   id: string
   schoolId: string
   studentId: string
+  rollNo: number | null
   name: string
   nameBn: string | null
   gender: Gender
@@ -40,6 +41,7 @@ export interface StudentDetail {
   id: string
   schoolId: string
   studentId: string
+  rollNo: number | null
   name: string
   nameBn: string | null
   gender: Gender
@@ -87,6 +89,7 @@ export interface CreateStudentPayload {
   photo?: string
   address?: string
   subjectGroup?: StudentSubjectGroup
+  rollNo?: number | null
   previousSchool?: string
 }
 

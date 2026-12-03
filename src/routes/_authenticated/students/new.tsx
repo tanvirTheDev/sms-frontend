@@ -49,6 +49,7 @@ const schema = z.object({
   birthRegNo: z.string().optional().or(z.literal('')),
   address: z.string().optional().or(z.literal('')),
   previousSchool: z.string().optional().or(z.literal('')),
+  rollNo: z.string().regex(/^\d+$/, 'Must be a whole number').optional().or(z.literal('')),
 })
 
 type FormData = z.infer<typeof schema>
@@ -77,7 +78,7 @@ function EnrollStudentPage() {
     defaultValues: {
       name: '', nameBn: '', gender: 'MALE', classId: '', sectionId: '',
       subjectGroup: 'NONE', studentId: '', password: '',
-      dateOfBirth: '', nid: '', birthRegNo: '', address: '', previousSchool: '',
+      dateOfBirth: '', nid: '', birthRegNo: '', address: '', previousSchool: '', rollNo: '',
     },
   })
 
@@ -123,6 +124,7 @@ function EnrollStudentPage() {
         birthRegNo: clean(data.birthRegNo),
         address: clean(data.address),
         previousSchool: clean(data.previousSchool),
+        rollNo: data.rollNo ? Number(data.rollNo) : undefined,
       },
       photoFile: photoFile ?? undefined,
     })
@@ -310,6 +312,13 @@ function EnrollStudentPage() {
                   <FormItem>
                     <FormLabel>Student ID <span className="text-muted-foreground text-xs">(auto-generated if empty)</span></FormLabel>
                     <FormControl><Input placeholder="e.g. 2025001" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="rollNo" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Class Roll No <span className="text-muted-foreground text-xs">(optional)</span></FormLabel>
+                    <FormControl><Input type="number" min={1} placeholder="e.g. 4" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />

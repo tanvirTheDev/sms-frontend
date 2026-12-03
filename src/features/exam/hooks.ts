@@ -123,10 +123,19 @@ export function useExamResults(schoolId: string | null, examScheduleId: string |
 export function useBulkUpsertResults(schoolId: string, examScheduleId: string) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (results: UpsertResultEntry[]) => examResultsApi.bulkUpsert(schoolId, examScheduleId, results),
-    onSuccess: () => {
+    mutationFn: (vars: { sectionId: string; results: UpsertResultEntry[] }) =>
+      examResultsApi.bulkUpsert(schoolId, examScheduleId, vars.sectionId, vars.results),
+    onSuccess: (res) => {
       qc.invalidateQueries({ queryKey: RK(schoolId, examScheduleId) })
-      toast.success('Marks saved')
+      const blocked = res.data?.data?.blocked ?? []
+      if (blocked.length > 0) {
+        const names = blocked.map((b: { studentName?: string }) => b.studentName).join(', ')
+        toast.warning(
+          `Saved ${res.data?.data?.upserted ?? 0}. Skipped ${blocked.length} below ${blocked[0].minRequired}% attendance: ${names}`
+        )
+      } else {
+        toast.success('Marks saved')
+      }
     },
     onError: (err: any) => {
       const msg: string = err.response?.data?.message ?? ''
@@ -151,8 +160,8 @@ export function useStudentResults(
   return useQuery({
     queryKey: ['student-results', schoolId, studentId, query],
     queryFn: async () => {
-      const res = await studentResultsApi.list(schoolId!, studentId!, query)
-      return res.data.data ?? []
+      const res = await studentResultsApi.resultCard(schoolId!, studentId!, query)
+      return res.data.data
     },
     enabled: !!schoolId && !!studentId,
     staleTime: 30 * 1000,

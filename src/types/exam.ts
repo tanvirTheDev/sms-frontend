@@ -40,9 +40,75 @@ export interface StudentExamResult extends ExamResult {
   examSchedule: { id: string; name: string; examType: ExamType; startDate: string }
 }
 
+export interface ResultCardSubjectRow {
+  subject: {
+    id: string
+    name: string
+    nameBn: string | null
+    fullMarks: number
+    passMarks: number
+    isFourthSubject: boolean
+  }
+  theoryMarks: number | null
+  practicalMarks: number | null
+  marksObtained: number
+  grade: string | null
+  gpa: number | null
+  isAbsent: boolean
+  isPracticalAbsent: boolean
+  teacherComment: string | null
+}
+
+export interface ResultCardEntry {
+  examSchedule: {
+    id: string
+    name: string
+    examType: ExamType
+    startDate: string
+    resultPublishedAt: string | null
+    academicYear: { name: string; year: number }
+  }
+  subjects: ResultCardSubjectRow[]
+  totalMarksObtained: number
+  gpa?: number | null
+  gpaWithoutAdditional?: number | null
+  isFailed?: boolean
+  position?: number | null
+}
+
+export interface ResultCardPayload {
+  cards: ResultCardEntry[]
+  student: {
+    id: string
+    studentId: string
+    rollNo: number | null
+    name: string
+    nameBn: string | null
+    photo: string | null
+    subjectGroup: string
+    fatherName: string | null
+    motherName: string | null
+    sectionName: string
+    className: string
+    wing: string
+    shift: string | null
+  }
+  school: {
+    name: string
+    nameBn: string | null
+    address: string
+    logoUrl: string | null
+    medium: string
+    establishedYear: number | null
+  } | null
+  displaySettings: {
+    showGpaOnResult: boolean
+    showPositionOnResult: boolean
+  }
+}
+
 export interface UpsertResultEntry {
   studentId: string
-  sectionId: string
   subjectId: string
   theoryMarks?: number
   practicalMarks?: number

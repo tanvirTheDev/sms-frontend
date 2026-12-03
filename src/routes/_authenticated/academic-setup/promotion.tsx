@@ -141,7 +141,7 @@ function BulkPromoteTab({ schoolId }: { schoolId: string }) {
     setStudents([]); setRows([])
     if (!fromSectionId) return
     setLoadingStudents(true)
-    studentsApi.list(schoolId, { sectionId: fromSectionId, isActive: true, limit: 200 })
+    studentsApi.list(schoolId, { sectionId: fromSectionId, isActive: true, limit: 100 })
       .then((r) => {
         const s = r.data.data ?? []
         setStudents(s)

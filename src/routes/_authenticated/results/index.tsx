@@ -1,10 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { format } from 'date-fns'
 import {
-  Plus, Loader2, Pencil, Trash2, X, Save,
+  Plus, Loader2, Pencil, Trash2, X, Save, Printer,
   BookOpen, ClipboardList, BarChart3, Globe, EyeOff,
 } from 'lucide-react'
+import { TranscriptSheet } from '@/features/exam/TranscriptSheet'
+import { studentResultsApi } from '@/api/exams'
+import { toast } from 'sonner'
 import { useAuthStore } from '@/store/authStore'
 import { classApi } from '@/api/academic'
 import { studentsApi } from '@/api/students'
@@ -22,7 +25,7 @@ import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import type {
   ExamSchedule, ExamType, CreateExamSchedulePayload,
-  ExamResult, UpsertResultEntry,
+  ExamResult, UpsertResultEntry, ResultCardEntry, ResultCardPayload,
 } from '@/types/exam'
 
 export const Route = createFileRoute('/_authenticated/results/')({
@@ -323,6 +326,18 @@ function SchedulesTab({ schoolId, canWrite, onMarkEntry, onViewResults }: Schedu
 
 // ── Marks Entry Tab ────────────────────────────────────────────
 
+interface SubjectLite {
+  id: string
+  name: string
+  code: string | null
+  fullMarks: number | string
+}
+
+interface ClassSubjectLike {
+  id: string
+  subject?: SubjectLite | null
+}
+
 interface MarksEntry {
   studentId: string
   studentName: string
@@ -342,10 +357,11 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
   const [selectedSectionId, setSelectedSectionId] = useState('')
   const [selectedSubjectId, setSelectedSubjectId] = useState('')
   const [sections, setSections] = useState<{ id: string; name: string }[]>([])
-  const [subjects, setSubjects] = useState<{ id: string; name: string; code: string | null }[]>([])
+  const [subjects, setSubjects] = useState<{ id: string; name: string; code: string | null; fullMarks: number }[]>([])
   // All students in the exam's class (loaded at class level, not section level)
   const [allClassStudents, setAllClassStudents] = useState<{ id: string; name: string; studentId: string; sectionId: string }[]>([])
-  const [rows, setRows] = useState<MarksEntry[]>([])
+  // Per-student edits layered over the derived base rows
+  const [overrides, setOverrides] = useState<Record<string, Partial<MarksEntry>>>({})
 
   const { data: schedules = [], isLoading: schedulesLoading } = useExamSchedules(schoolId || null)
 
@@ -361,7 +377,7 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
 
   // Load sections when schedule selected
   useEffect(() => {
-    if (!selectedSchedule?.classId || !schoolId) { setSections([]); return }
+    if (!selectedSchedule?.classId || !schoolId) return
     classApi.listSections(schoolId, selectedSchedule.classId)
       .then((r) => setSections(r.data.data ?? []))
       .catch(() => setSections([]))
@@ -369,47 +385,58 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
 
   // Load subjects when schedule selected
   useEffect(() => {
-    if (!selectedSchedule?.classId || !schoolId) { setSubjects([]); return }
+    if (!selectedSchedule?.classId || !schoolId) return
     classApi.listSubjects(schoolId, selectedSchedule.classId)
-      .then((r) => setSubjects((r.data.data ?? []).map((cs: any) => cs.subject ?? cs)))
+      .then((r) => setSubjects((r.data.data ?? [])
+        .map((cs: ClassSubjectLike) => (cs.subject ? {
+          id: cs.subject.id,
+          name: cs.subject.name,
+          code: cs.subject.code ?? null,
+          fullMarks: Number(cs.subject.fullMarks) || 100,
+        } : null))
+        .filter((s): s is { id: string; name: string; code: string | null; fullMarks: number } => s !== null)))
       .catch(() => setSubjects([]))
   }, [selectedSchedule?.classId, schoolId])
 
-  // Load ALL students in the exam's class when schedule selected.
-  // Using classId (not sectionId) so students appear regardless of which section
-  // they're assigned to — section filter happens client-side when building rows.
+  // Load students of the selected section server-side.
+  // Backend limitQuery caps at 100 — a class-wide limit:200 fetch got a 400
+  // and silently emptied the entry table.
   useEffect(() => {
-    if (!selectedSchedule?.classId || !schoolId) { setAllClassStudents([]); return }
-    studentsApi.list(schoolId, { classId: selectedSchedule.classId, limit: 200, isActive: true })
+    if (!selectedSectionId || !schoolId) return
+    studentsApi.list(schoolId, { sectionId: selectedSectionId, limit: 100, isActive: true })
       .then((r) => setAllClassStudents(r.data.data ?? []))
       .catch(() => setAllClassStudents([]))
-  }, [selectedSchedule?.classId, schoolId])
+  }, [selectedSectionId, schoolId])
 
-  // Build rows: filter class students to selected section, then merge existing results
-  useEffect(() => {
-    const sectionStudents = selectedSectionId
-      ? allClassStudents.filter((s) => s.sectionId === selectedSectionId)
-      : []
-    if (sectionStudents.length === 0) { setRows([]); return }
+  // Base rows: class students filtered to section, merged with existing results,
+  // then user edits applied on top. Derived, not stored — edits live in `overrides`.
+  const rows = useMemo<MarksEntry[]>(() => {
+    const sectionStudents = allClassStudents
     const map: Record<string, ExamResult> = {}
     existingResults.forEach((r) => { map[r.studentId] = r })
-    setRows(sectionStudents.map((s) => ({
+    return sectionStudents.map((s) => ({
       studentId: s.id,
       studentName: s.name,
       studentNo: s.studentId,
       marksObtained: map[s.id] ? String(parseFloat(String(map[s.id].marksObtained))) : '',
       isAbsent: map[s.id]?.isAbsent ?? false,
       comment: map[s.id]?.teacherComment ?? '',
-    })))
-  }, [allClassStudents, existingResults, selectedSectionId])
+      ...overrides[s.id],
+    }))
+  }, [allClassStudents, existingResults, selectedSectionId, overrides])
 
-  const calcGradeDisplay = (marks: number): string => {
-    if (marks >= 80) return 'A+'
-    if (marks >= 70) return 'A'
-    if (marks >= 60) return 'A-'
-    if (marks >= 50) return 'B'
-    if (marks >= 40) return 'C'
-    if (marks >= 33) return 'D'
+  const setOverride = (studentId: string, patch: Partial<MarksEntry>) =>
+    setOverrides((prev) => ({ ...prev, [studentId]: { ...prev[studentId], ...patch } }))
+
+  // BD GPA-5 bands are percentage-based — raw marks mean nothing without fullMarks
+  const calcGradeDisplay = (marks: number, fullMarks: number): string => {
+    const pct = (marks / (fullMarks || 100)) * 100
+    if (pct >= 80) return 'A+'
+    if (pct >= 70) return 'A'
+    if (pct >= 60) return 'A-'
+    if (pct >= 50) return 'B'
+    if (pct >= 40) return 'C'
+    if (pct >= 33) return 'D'
     return 'F'
   }
 
@@ -419,14 +446,13 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
       .filter((r) => r.isAbsent || r.marksObtained !== '')
       .map((r) => ({
         studentId: r.studentId,
-        sectionId: selectedSectionId,
         subjectId: selectedSubjectId,
         marksObtained: r.isAbsent ? 0 : parseFloat(r.marksObtained) || 0,
         isAbsent: r.isAbsent,
         teacherComment: r.comment.trim() || undefined,
       }))
     if (results.length === 0) return
-    saveMarks(results)
+    saveMarks({ sectionId: selectedSectionId, results })
   }
 
   const canSave = selectedScheduleId && selectedSectionId && selectedSubjectId && rows.length > 0
@@ -438,7 +464,7 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
         <div>
           <label className="text-xs font-medium block mb-1">Exam Schedule *</label>
           <select className="h-9 rounded-md border border-input bg-background px-3 text-sm min-w-52"
-            value={selectedScheduleId} onChange={(e) => { setSelectedScheduleId(e.target.value); setSelectedSectionId(''); setSelectedSubjectId('') }}>
+            value={selectedScheduleId} onChange={(e) => { setSelectedScheduleId(e.target.value); setSelectedSectionId(''); setSelectedSubjectId(''); setOverrides({}) }}>
             <option value="">Select schedule</option>
             {schedules.map((s) => (
               <option key={s.id} value={s.id}>{s.name} ({s.class?.name})</option>
@@ -488,7 +514,8 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
             <tbody>
               {rows.map((row, i) => {
                 const marks = parseFloat(row.marksObtained)
-                const grade = row.isAbsent ? 'F' : (!isNaN(marks) && row.marksObtained !== '' ? calcGradeDisplay(marks) : '')
+                const subjectFullMarks = subjects.find((s) => s.id === selectedSubjectId)?.fullMarks ?? 100
+                const grade = row.isAbsent ? 'F' : (!isNaN(marks) && row.marksObtained !== '' ? calcGradeDisplay(marks, subjectFullMarks) : '')
                 return (
                   <tr key={row.studentId} className={cn('border-t', row.isAbsent && 'bg-red-50/50')}>
                     <td className="px-3 py-1.5 text-muted-foreground text-xs">{i + 1}</td>
@@ -497,20 +524,16 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
                     <td className="px-3 py-1.5">
                       <Input
                         className="h-7 w-20 text-center text-sm"
-                        type="number" min={0} max={100} step={0.5}
+                        type="number" min={0} max={subjects.find((s) => s.id === selectedSubjectId)?.fullMarks ?? 100} step={0.5}
                         value={row.marksObtained}
                         disabled={row.isAbsent}
                         placeholder="—"
-                        onChange={(e) => setRows((prev) =>
-                          prev.map((r) => r.studentId === row.studentId ? { ...r, marksObtained: e.target.value } : r)
-                        )}
+                        onChange={(e) => setOverride(row.studentId, { marksObtained: e.target.value })}
                       />
                     </td>
                     <td className="px-3 py-1.5">
                       <input type="checkbox" checked={row.isAbsent}
-                        onChange={(e) => setRows((prev) =>
-                          prev.map((r) => r.studentId === row.studentId ? { ...r, isAbsent: e.target.checked, marksObtained: e.target.checked ? '' : r.marksObtained } : r)
-                        )}
+                        onChange={(e) => setOverride(row.studentId, { isAbsent: e.target.checked, marksObtained: e.target.checked ? '' : row.marksObtained })}
                       />
                     </td>
                     <td className="px-3 py-1.5">
@@ -521,9 +544,7 @@ function MarksTab({ schoolId, initialSchedule }: MarksTabProps) {
                         className="h-7 w-32 text-xs"
                         placeholder="Optional"
                         value={row.comment}
-                        onChange={(e) => setRows((prev) =>
-                          prev.map((r) => r.studentId === row.studentId ? { ...r, comment: e.target.value } : r)
-                        )}
+                        onChange={(e) => setOverride(row.studentId, { comment: e.target.value })}
                       />
                     </td>
                   </tr>
@@ -576,15 +597,47 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
     { sectionId: selectedSectionId || undefined }
   )
 
-  // For student result card
-  const { data: ownResults = [], isLoading: ownLoading } = useStudentResults(
+  // For student result card — grouped per exam, includes transcript payload
+  const { data: cardPayload, isLoading: ownLoading } = useStudentResults(
     schoolId || null,
     activeStudentId || null,
-    { examScheduleId: selectedScheduleId || undefined }
   )
+  const [printJob, setPrintJob] = useState<{ payload: ResultCardPayload; card: ResultCardEntry } | null>(null)
+  const [printLoading, setPrintLoading] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!selectedSchedule?.classId || !schoolId) { setSections([]); return }
+    if (!printJob) return
+    const t = setTimeout(() => window.print(), 150)
+    const clear = () => setPrintJob(null)
+    window.addEventListener('afterprint', clear)
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('afterprint', clear)
+    }
+  }, [printJob])
+
+  // Section view rows come from the flat results endpoint — pull the full
+  // transcript payload on demand when a marksheet is requested there.
+  const openMarksheet = async (studentId: string, examScheduleId: string) => {
+    setPrintLoading(studentId)
+    try {
+      const res = await studentResultsApi.resultCard(schoolId, studentId)
+      const payload = res.data.data
+      const card = payload?.cards.find((c) => c.examSchedule.id === examScheduleId) ?? payload?.cards[0]
+      if (!payload || !card) {
+        toast.error('No published results for this student')
+        return
+      }
+      setPrintJob({ payload, card })
+    } catch {
+      toast.error('Failed to load marksheet')
+    } finally {
+      setPrintLoading(null)
+    }
+  }
+
+  useEffect(() => {
+    if (!selectedSchedule?.classId || !schoolId) return
     classApi.listSections(schoolId, selectedSchedule.classId)
       .then((r) => setSections(r.data.data ?? []))
       .catch(() => setSections([]))
@@ -592,9 +645,7 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
 
   // Student search
   useEffect(() => {
-    if (!studentSearch.trim() || studentSearch.length < 2) {
-      setStudentResults([]); setShowStudentDrop(false); return
-    }
+    if (!studentSearch.trim() || studentSearch.length < 2) return
     const t = setTimeout(async () => {
       setStudentSearching(true)
       try {
@@ -614,8 +665,10 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
     return acc
   }, {})
 
-  const avgGpa = (results: typeof ownResults): number | null => {
-    const gpas = results.map((r: any) => r.gpa ? parseFloat(String(r.gpa)) : null).filter((g) => g !== null) as number[]
+  const avgGpa = (results: { gpa?: string | number | null }[]): number | null => {
+    const gpas = results
+      .map((r) => (r.gpa != null && r.gpa !== '' ? parseFloat(String(r.gpa)) : null))
+      .filter((g): g is number => g !== null)
     return gpas.length ? gpas.reduce((a, b) => a + b, 0) / gpas.length : null
   }
 
@@ -626,7 +679,7 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
         <div>
           <label className="text-xs font-medium block mb-1">Exam Schedule</label>
           <select className="h-9 rounded-md border border-input bg-background px-3 text-sm min-w-52"
-            value={selectedScheduleId} onChange={(e) => { setSelectedScheduleId(e.target.value); setSelectedSectionId('') }}>
+            value={selectedScheduleId} onChange={(e) => { setSelectedScheduleId(e.target.value); setSelectedSectionId(''); setSections([]) }}>
             <option value="">All schedules</option>
             {schedules.map((s) => (
               <option key={s.id} value={s.id}>{s.name} ({s.class?.name})</option>
@@ -652,7 +705,11 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
           <div className="relative">
             <Input className="h-9 w-48 pr-8" placeholder="Search student…"
               value={studentSearch}
-              onChange={(e) => { setStudentSearch(e.target.value); if (!e.target.value) setLookupStudentId('') }} />
+              onChange={(e) => {
+                setStudentSearch(e.target.value)
+                if (!e.target.value) setLookupStudentId('')
+                if (e.target.value.trim().length < 2) { setStudentResults([]); setShowStudentDrop(false) }
+              }} />
             {studentSearching && <Loader2 className="absolute right-2 top-2.5 h-4 w-4 animate-spin text-muted-foreground" />}
           </div>
           {showStudentDrop && studentResults.length > 0 && (
@@ -673,70 +730,87 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
       {activeStudentId && (
         <div>
           {ownLoading && <div className="flex items-center gap-2 text-sm text-muted-foreground py-4"><Loader2 className="h-4 w-4 animate-spin" /> Loading results…</div>}
-          {!ownLoading && ownResults.length === 0 && (
-            <div className="text-center py-12 text-muted-foreground text-sm">No results found.</div>
+          {!ownLoading && (cardPayload?.cards.length ?? 0) === 0 && (
+            <div className="text-center py-12 text-muted-foreground text-sm">No published results found.</div>
           )}
-          {!ownLoading && ownResults.length > 0 && (
+          {!ownLoading && (cardPayload?.cards.length ?? 0) > 0 && (
             <div className="space-y-4">
-              {Object.entries(
-                (ownResults as any[]).reduce<Record<string, typeof ownResults>>((acc, r) => {
-                  const k = (r as any).examSchedule?.name ?? 'Results'
-                  if (!acc[k]) acc[k] = []
-                  acc[k].push(r)
-                  return acc
-                }, {})
-              ).map(([scheduleName, results]) => {
-                const gpa = avgGpa(results)
-                return (
-                  <Card key={scheduleName}>
-                    <CardHeader className="pb-2 pt-4 px-4">
-                      <div className="flex items-center justify-between">
-                        <CardTitle className="text-sm font-semibold">{scheduleName}</CardTitle>
-                        {gpa !== null && (
-                          <span className={cn('text-sm font-bold', GRADE_COLORS[calcGradeFromGpa(gpa)] ?? 'text-foreground')}>
-                            Avg GPA: {gpa.toFixed(2)}
-                          </span>
-                        )}
-                      </div>
-                    </CardHeader>
-                    <CardContent className="px-4 pb-4">
-                      <div className="rounded-md border overflow-x-auto">
-                        <table className="w-full text-sm">
-                          <thead className="bg-muted/50">
-                            <tr>
-                              {['Subject', 'Marks', 'Grade', 'GPA', 'Status', 'Comment'].map((h) => (
-                                <th key={h} className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{h}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {(results as any[]).map((r) => (
-                              <tr key={r.id} className={cn('border-t', r.isAbsent && 'bg-red-50/50')}>
-                                <td className="px-3 py-2 font-medium whitespace-nowrap">{r.subject?.name}</td>
-                                <td className="px-3 py-2">{r.isAbsent ? '—' : parseFloat(String(r.marksObtained))}</td>
-                                <td className={cn('px-3 py-2', r.grade ? GRADE_COLORS[r.grade] ?? '' : '')}>
-                                  {r.grade ?? '—'}
-                                </td>
-                                <td className="px-3 py-2">{r.gpa ? parseFloat(String(r.gpa)).toFixed(2) : '—'}</td>
-                                <td className="px-3 py-2">
-                                  {r.isAbsent ? (
-                                    <span className="text-xs text-red-600 font-medium">Absent</span>
-                                  ) : (
-                                    <span className="text-xs text-muted-foreground">Present</span>
-                                  )}
-                                </td>
-                                <td className="px-3 py-2 text-xs text-muted-foreground">{r.teacherComment ?? '—'}</td>
+              {cardPayload!.cards
+                .filter((c) => !selectedScheduleId || c.examSchedule.id === selectedScheduleId)
+                .map((card) => {
+                  const gpa = card.gpa ?? null
+                  return (
+                    <Card key={card.examSchedule.id}>
+                      <CardHeader className="pb-2 pt-4 px-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <CardTitle className="text-sm font-semibold">{card.examSchedule.name}</CardTitle>
+                            <p className="text-xs text-muted-foreground">
+                              {cardPayload!.student.name} · {cardPayload!.student.studentId}
+                              {card.examSchedule.academicYear?.name ? ` · Year ${card.examSchedule.academicYear.name}` : ''}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {card.isFailed && <Badge variant="destructive">Failed</Badge>}
+                            {gpa !== null && (
+                              <span className={cn('text-sm font-bold', GRADE_COLORS[calcGradeFromGpa(gpa)] ?? 'text-foreground')}>
+                                GPA: {Number(gpa).toFixed(2)}
+                              </span>
+                            )}
+                            <Button variant="outline" size="sm" onClick={() => setPrintJob({ payload: cardPayload!, card })}>
+                              <Printer className="mr-1 h-4 w-4" /> Marksheet
+                            </Button>
+                          </div>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="px-4 pb-4">
+                        <div className="rounded-md border overflow-x-auto">
+                          <table className="w-full text-sm">
+                            <thead className="bg-muted/50">
+                              <tr>
+                                {['Subject', 'Marks', 'Grade', 'GPA', 'Status', 'Comment'].map((h) => (
+                                  <th key={h} className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{h}</th>
+                                ))}
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )
-              })}
+                            </thead>
+                            <tbody>
+                              {card.subjects.map((r) => (
+                                <tr key={r.subject.id} className={cn('border-t', r.isAbsent && 'bg-red-50/50')}>
+                                  <td className="px-3 py-2 font-medium whitespace-nowrap">
+                                    {r.subject.name}
+                                    {r.subject.isFourthSubject ? ' (4th)' : ''}
+                                  </td>
+                                  <td className="px-3 py-2">{r.isAbsent ? '—' : r.marksObtained}</td>
+                                  <td className={cn('px-3 py-2', r.grade ? GRADE_COLORS[r.grade] ?? '' : '')}>
+                                    {r.isAbsent ? '—' : (r.grade ?? '—')}
+                                  </td>
+                                  <td className="px-3 py-2">{r.gpa != null ? Number(r.gpa).toFixed(2) : '—'}</td>
+                                  <td className="px-3 py-2">
+                                    {r.isAbsent ? (
+                                      <span className="text-xs text-red-600 font-medium">Absent</span>
+                                    ) : (
+                                      <span className="text-xs text-muted-foreground">Present</span>
+                                    )}
+                                  </td>
+                                  <td className="px-3 py-2 text-xs text-muted-foreground">{r.teacherComment ?? '—'}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )
+                })}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Print-only academic transcript */}
+      {printJob && (
+        <div className="print-area hidden print:block">
+          <TranscriptSheet payload={printJob.payload} card={printJob.card} />
         </div>
       )}
 
@@ -760,11 +834,24 @@ function ResultsViewTab({ schoolId, role, initialSchedule }: ResultsViewTabProps
                           <p className="text-sm font-semibold">{first.student?.name}</p>
                           <p className="text-xs text-muted-foreground">{first.student?.studentId}</p>
                         </div>
-                        {gpa !== null && (
-                          <span className={cn('text-sm font-bold', GRADE_COLORS[calcGradeFromGpa(gpa)] ?? '')}>
-                            Avg GPA: {gpa.toFixed(2)}
-                          </span>
-                        )}
+                        <div className="flex items-center gap-2">
+                          {gpa !== null && (
+                            <span className={cn('text-sm font-bold', GRADE_COLORS[calcGradeFromGpa(gpa)] ?? '')}>
+                              Avg GPA: {gpa.toFixed(2)}
+                            </span>
+                          )}
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={printLoading === studentId}
+                            onClick={() => openMarksheet(studentId, selectedScheduleId)}
+                          >
+                            {printLoading === studentId
+                              ? <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                              : <Printer className="mr-1 h-4 w-4" />}
+                            Marksheet
+                          </Button>
+                        </div>
                       </div>
                     </CardHeader>
                     <CardContent className="px-4 pb-3">
